@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>赏金女王 – 专题介绍</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5fafc;
+      color: #1f2e3a;
+      line-height: 1.6;
+      padding: 0 1rem 3rem;
+    }
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* 杂志式横幅 hero */
+    .hero {
+      position: relative;
+      margin: 2rem 0 2.5rem;
+      padding: 3.5rem 2rem 3rem;
+      background: linear-gradient(145deg, #d4ecef 0%, #bcdadf 80%);
+      border-radius: 2.5rem 2.5rem 1.5rem 1.5rem;
+      box-shadow: 0 10px 25px rgba(0, 90, 100, 0.08);
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(60, 160, 170, 0.06), transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 8vw, 3.8rem);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: #184b53;
+      background: rgba(255,255,248,0.55);
+      display: inline-block;
+      padding: 0.3em 1.1em;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 2px 8px rgba(0,70,80,0.04);
+      margin-bottom: 0.6rem;
+    }
+    .hero .sub {
+      font-size: 1.1rem;
+      color: #236872;
+      background: rgba(240, 255, 252, 0.7);
+      display: inline-block;
+      padding: 0.3rem 1.6rem;
+      border-radius: 40px;
+      margin-top: 0.2rem;
+      backdrop-filter: blur(2px);
+    }
+
+    /* 背景说明卡片 —— 杂志对开风格 */
+    .intro-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #ffffffd9;
+      backdrop-filter: blur(1px);
+      border-radius: 2rem;
+      padding: 2.2rem 2rem;
+      margin: 2rem 0 2.2rem;
+      box-shadow: 0 2px 12px rgba(0, 80, 85, 0.04);
+      border: 1px solid #d9eef0;
+    }
+    .intro-card .col {
+      flex: 1 1 200px;
+      min-width: 160px;
+    }
+    .intro-card .col h2 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #1b5b64;
+      border-left: 4px solid #3c9ca8;
+      padding-left: 0.8rem;
+      margin-bottom: 0.7rem;
+    }
+    .intro-card .col p {
+      font-size: 0.98rem;
+      color: #2c424a;
+    }
+
+    /* 三段自然介绍 — 网格卡片 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.6rem;
+      margin: 2.5rem 0;
+    }
+    .feat-card {
+      background: #fefefc;
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.5rem 1.6rem;
+      box-shadow: 0 4px 12px rgba(0, 80, 70, 0.04);
+      border: 1px solid #d6e6e9;
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .feat-card:hover {
+      box-shadow: 0 8px 22px rgba(0, 100, 95, 0.06);
+      transform: translateY(-3px);
+    }
+    .feat-card .num {
+      display: inline-block;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: #2b8c98;
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+    .feat-card h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #1b535e;
+      margin: 0.3rem 0 0.6rem;
+    }
+    .feat-card p {
+      font-size: 0.95rem;
+      color: #38525b;
+    }
+
+    /* FAQ 摘要 — 杂志侧栏感 */
+    .faq-summary {
+      background: #e9f3f5;
+      border-radius: 2rem;
+      padding: 1.8rem 2rem 2rem;
+      margin: 2rem 0 2.4rem;
+    }
+    .faq-summary h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #1b636d;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.01em;
+    }
+    .faq-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 0.4rem;
+    }
+    .faq-item summary {
+      font-weight: 460;
+      color: #1f4a52;
+      cursor: default;
+      padding: 0.2rem 0;
+      flex: 0 0 100%;
+    }
+    .faq-item p {
+      font-size: 0.93rem;
+      color: #2b515b;
+      margin-left: 0.2rem;
+      flex: 1 1 100%;
+    }
+
+    /* 页尾访问提示 — 干净、不强制 */
+    .footer-note {
+      margin: 2rem 0 0.8rem;
+      padding: 1.6rem 0.5rem;
+      border-top: 1px solid #cde2e5;
+      text-align: center;
+      font-size: 0.96rem;
+      color: #2a5e67;
+    }
+    .footer-note a {
+      color: #0d7a89;
+      text-decoration: none;
+      font-weight: 480;
+      border-bottom: 1px dotted #3d9fad;
+      transition: border 0.15s;
+    }
+    .footer-note a:hover {
+      border-bottom: 1px solid #0f7a89;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 540px) {
+      .hero { padding: 2.5rem 1rem 2rem; }
+      .intro-card { padding: 1.8rem 1.2rem; }
+      .features-grid { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero 横幅 -->
+  <div class="hero">
+    <h1>赏金女王</h1>
+    <div class="sub">站点 · 介绍与说明</div>
+  </div>
+
+  <!-- 背景说明 双栏 -->
+  <div class="intro-card">
+    <div class="col">
+      <h2>站点背景</h2>
+      <p>「赏金女王」是一个以信息整理与主题展示为核心的线上页面。它所呈现的内容围绕特定风格与素材展开，为对此方向感兴趣的浏览者提供一个集中的参考界面。网站构架简单直观，不设复杂功能，侧重内容本身的阅读与浏览体验。</p>
+    </div>
+    <div class="col">
+      <h2>可信说明</h2>
+      <p>本页面属于内容介绍型站点，所有素材与说明均以客观整理为原则，不包含任何财务、投资或诱导性表述。用户在浏览时可根据自身判断了解相关主题。站点维护者致力于保持信息清晰、稳定，并提供基本的访问指引。</p>
+    </div>
+  </div>
+
+  <!-- 三段自然介绍：网格卡片 -->
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="num">01</div>
+      <h3>主题聚焦</h3>
+      <p>围绕核心关键词进行内容编排，从视觉到文字段落都保持一致的调性。没有冗余的广告或偏离主题的模块，让访问者可以快速了解这一题材的呈现方式。</p>
+    </div>
+    <div class="feat-card">
+      <div class="num">02</div>
+      <h3>浏览场景</h3>
+      <p>适合在碎片时间或专题探索时打开。无论是通过移动设备还是桌面浏览器，页面都针对不同屏幕做了适配，保证阅读的连贯与舒适。卡片式结构让信息层次更清晰。</p>
+    </div>
+    <div class="feat-card">
+      <div class="num">03</div>
+      <h3>持续整理</h3>
+      <p>站点内容会基于素材与反馈进行阶段性的补充与调整。当前版本注重基础框架与介绍功能，后续可能根据主题发展加入更细致的分类或说明条目。</p>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要（简洁杂志风格） -->
+  <div class="faq-summary">
+    <h3>常见疑问摘要</h3>
+    <div class="faq-item">
+      <summary>这个网站主要提供什么？</summary>
+      <p>一个围绕主题整理的内容页面，方便感兴趣的用户集中浏览相关介绍、视觉示例或背景说明。不涉及交易、注册或下载。</p>
+    </div>
+    <div class="faq-item">
+      <summary>内容是否定期更新？</summary>
+      <p>维护者会根据主题发展或素材积累不定期优化页面结构与表述，但不会以固定频率推送。当前页面即为最新调整版本。</p>
+    </div>
+  </div>
+
+  <!-- 页尾访问提示 — a标签自然嵌入句子，文本必须为“赏金女王” -->
+  <div class="footer-note">
+    <p>若您希望进一步了解主题内容，可以前往 <a href="https://chn--queenofbounty.com">赏金女王</a> 浏览完整页面。本站以介绍和整理为出发点，不设跳转门槛。</p>
+  </div>
+
+</div>
+</body>
+</html>
